@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Arbitrage API",
+    "description": "API para detección de oportunidades de arbitraje en mercados de divisas y criptomonedas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        },
+        "description": "Verifica que el servidor esté funcionando"
+      }
+    },
+    {
+      "name": "Get Currencies",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/currencies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "currencies"]
+        },
+        "description": "Obtiene la lista de todas las monedas disponibles (fiat y crypto)"
+      }
+    },
+    {
+      "name": "Get Live Rates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pairs\": [\"EURUSD\", \"GBPUSD\", \"BTCUSD\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/rates",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "rates"]
+        },
+        "description": "Obtiene tasas en tiempo real para pares de monedas específicos"
+      }
+    },
+    {
+      "name": "Validate Pairs",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pairs\": [\"EURUSD\", \"GBPUSD\", \"INVALID\", \"BTCUSD\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/validate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "validate"]
+        },
+        "description": "Valida si los pares de monedas son soportados"
+      }
+    },
+    {
+      "name": "Detect Arbitrage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pairs\": [\"EURUSD\", \"GBPUSD\", \"EURGBP\"],\n  \"minProfitPercentage\": 0.1,\n  \"maxPairsToAnalyze\": 50\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/arbitrage",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "arbitrage"]
+        },
+        "description": "Detecta oportunidades de arbitraje entre los pares especificados"
+      }
+    },
+    {
+      "name": "Direct Arbitrage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pair1\": \"EURUSD\",\n  \"pair2\": \"GBPUSD\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/arbitrage/direct",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "arbitrage", "direct"]
+        },
+        "description": "Calcula arbitraje directo entre dos pares específicos"
+      }
+    }
+  ]
+}
